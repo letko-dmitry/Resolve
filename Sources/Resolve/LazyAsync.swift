@@ -82,13 +82,11 @@ public final class LazyAsync<Value: Sendable>: Sendable {
             case .value(let value):
                 return value
 
-            case .task(let task, let keep):
+            case .task(let task):
                 let value = await Resolution.value(of: task)
 
-                if keep {
-                    state.withLock { state in
-                        state = .resolved(value)
-                    }
+                state.withLock { state in
+                    state = .resolved(value)
                 }
 
                 return value

@@ -9,9 +9,8 @@
 enum Resolution<Value: Sendable, Failure: Error>: Sendable {
     // Resolved already.
     case value(Value)
-    // To await, then – if `keep` is set – to keep the value in place of the task; otherwise another caller keeps it.
-    // One case for both, so readers await once: every await costs each specialization a resume funclet.
-    case task(Task<Value, Failure>, keep: Bool)
+    // To await, then to keep its value in place of it.
+    case task(Task<Value, Failure>)
 }
 
 // Every `value` awaits its task through these. They are caller-isolated like it, so the hop back to the caller's
